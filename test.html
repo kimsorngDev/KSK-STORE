@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sport Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"/>
+</head>
+
+<body class="bg-slate-50 text-slate-900 flex justify-center p-4">
+
+<div class="w-full max-w-[1100px]">
+
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-4 p-4">
+
+        <!-- Logo -->
+        <div class="text-red-600 font-bold text-2xl">SPORT-STORE</div>
+
+        <!-- Search -->
+        <div class="bg-white shadow-md rounded-md px-4 py-2 border flex-1 min-w-[200px] md:min-w-[300px] lg:min-w-[400px]">
+            <input id="searchInput" type="text" placeholder="Search" class="w-full outline-none">
+        </div>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-6 text-lg">
+            <a href="home.html" class="hover:text-red-600 transition">Home</a>
+            <a href="product.html" class="hover:text-red-600 transition">Product</a>
+            <a href="about.html" class="hover:text-red-600 transition">About</a>
+            <a href="contact.html" class="hover:text-red-600 transition">Contact</a>
+            <i class="fa-solid fa-store text-gray-500"></i>
+        </nav>
+
+        <!-- Mobile Menu Icon -->
+        <div class="md:hidden text-3xl cursor-pointer text-gray-600" onclick="toggleMenu()">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu"
+         class="hidden flex-col gap-4 p-4 bg-white shadow-md rounded-md md:hidden">
+        <a href="home.html" class="hover:text-red-600 transition">Home</a>
+        <a href="product.html" class="hover:text-red-600 transition">Product</a>
+        <a href="about.html" class="hover:text-red-600 transition">About</a>
+        <a href="contact.html" class="hover:text-red-600 transition">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="grid md:grid-cols-2 gap-4 mb-7 items-center">
+        <div class="space-y-4 px-4">
+            <h1 class="font-bold text-5xl mb-7">Give your workout A New Style</h1>
+            <p class="text-gray-500">
+                Success is not always about greatness. It is about consistency. 
+                Consistent hard work leads to success. Greatness will come.
+            </p>
+            <button class="bg-red-600 text-white px-4 py-2 rounded-xl hover:bg-red-800 transition">Shop Now</button>
+        </div>
+        <div>
+            <img src="./image/img-01.png" alt="Photo">
+        </div>
+    </section>
+
+    <!-- About Products -->
+    <section>
+        <h2 class="font-bold text-3xl mb-7 text-gray-600">About Product</h2>
+        <div class="grid md:grid-cols-3 gap-4 product-list">
+            <div class="bg-white shadow-md rounded-md p-4 product">
+                <img src="./image/Squeeze 600ml Garrafa Alumínio Fitness Água Academia C_ Alça Cor Preto.jpg" class="rounded-md mb-4">
+            </div>
+            <div class="bg-white shadow-md rounded-md p-4 product">
+                <img src="./image/product-2.jpg" class="rounded-md mb-4">
+            </div>
+            <div class="bg-white shadow-md rounded-md p-4 product">
+                <img src="./image/El polo corto Nike para mujer realza el estilo….jpg" class="rounded-md mb-4">
+            </div>
+        </div>
+    </section>
+
+    <!-- Shoes -->
+    <h1 class="text-3xl font-bold text-gray-600 flex justify-center mt-10">Shoes</h1>
+    <section class="grid md:grid-cols-4 gap-4 mb-7 mt-7 product-list">
+
+        <div class="bg-white p-4 rounded-xl shadow-md product">
+            <img class="rounded-xl h-64" src="/image/download (9).jpg">
+            <h1 class="font-semibold text-gray-600 text-xl mt-2">Nike Shoe</h1>
+            <p class="text-gray-500 text-xs">Comfortable and stylish</p>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl shadow-md product">
+            <img class="rounded-xl h-64" src="/image/download (11).jpg">
+            <h1 class="font-semibold text-gray-600 text-xl mt-2">Nike Shoe</h1>
+            <p class="text-gray-500 text-xs">Comfortable and stylish</p>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl shadow-md product">
+            <img class="rounded-xl h-64" src="/image/product-10.jpg">
+            <h1 class="font-semibold text-gray-600 text-xl mt-2">Nike Shoe</h1>
+            <p class="text-gray-500 text-xs">Comfortable and stylish</p>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl shadow-md product">
+            <img class="rounded-xl h-64" src="/image/product-11.jpg">
+            <h1 class="font-semibold text-gray-600 text-xl mt-2">Nike Shoe</h1>
+            <p class="text-gray-500 text-xs">Comfortable and stylish</p>
+        </div>
+
+    </section>
+
+    <!-- Bottles -->
+    <h1 class="text-3xl font-bold text-gray-600 flex justify-center mt-10">Bottle</h1>
+    <section class="grid md:grid-cols-4 gap-4 mb-7 mt-7 product-list">
+
+        <div class="bg-white p-4 rounded-xl shadow-md product">
+            <img class="rounded-xl h-64" src="/image/Garrafa Térmica 800ML Squeeze Dupla Camada Vácuo Inquebrável Academia Camping Bebida Gelada Quente.jpg">
+            <h1 class="font-semibold text-gray-600 text-xl mt-2">Bottle</h1>
+            <p class="text-gray-500 text-xs">Durable water bottle</p>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl shadow-md product">
+            <img class="rounded-xl h-64" src="/image/all women's fashion.jpg">
+            <h1 class="font-semibold text-gray-600 text-xl mt-2">Bottle</h1>
+            <p class="text-gray-500 text-xs">Durable water bottle</p>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl shadow-md product">
+            <img class="rounded-xl h-64" src="/image/PRICES MAY VARY_ ✍[Borraccia per bevande sicura e… (1).jpg">
+            <h1 class="font-semibold text-gray-600 text-xl mt-2">Bottle</h1>
+            <p class="text-gray-500 text-xs">Durable water bottle</p>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl shadow-md product">
+            <img class="rounded-xl h-64" src="/image/Squeeze 600ml Garrafa Alumínio Fitness Água Academia C_ Alça Cor Preto.jpg">
+            <h1 class="font-semibold text-gray-600 text-xl mt-2">Bottle</h1>
+            <p class="text-gray-500 text-xs">Durable water bottle</p>
+        </div>
+
+    </section>
+
+    <!-- Shirts -->
+    <h1 class="text-3xl font-bold text-gray-600 flex justify-center mt-10">Shirts</h1>
+    <section class="grid md:grid-cols-4 gap-4 mb-7 mt-7 product-list">
+
+        <div class="bg-white p-4 rounded-xl shadow-md product">
+            <img class="rounded-xl h-64" src="/image/El polo corto Nike para mujer realza el estilo….jpg">
+            <h1 class="font-semibold text-gray-600 text-xl mt-2">Shirt</h1>
+            <p class="text-gray-500 text-xs">Comfortable shirt</p>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl shadow-md product">
+            <img class="rounded-xl h-64" src="/image/download (8).jpg">
+            <h1 class="font-semibold text-gray-600 text-xl mt-2">Shirt</h1>
+            <p class="text-gray-500 text-xs">Comfortable shirt</p>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl shadow-md product">
+            <img class="rounded-xl h-64" src="/image/Nike Performance ONE TOP - T-shirt de sport….jpg">
+            <h1 class="font-semibold text-gray-600 text-xl mt-2">Shirt</h1>
+            <p class="text-gray-500 text-xs">Comfortable shirt</p>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl shadow-md product">
+            <img class="rounded-xl h-64" src="/image/Nike Dri-FIT Border Tennis Tee ($19) ❤ liked on….jpg">
+            <h1 class="font-semibold text-gray-600 text-xl mt-2">Shirt</h1>
+            <p class="text-gray-500 text-xs">Comfortable shirt</p>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="text-center text-gray-500 py-4">
+            &copy; 2025 SPORT-STORE. All rights reserved.
+        </div>
+    </footer>
+
+</div>
+
+<!-- ===================== JAVASCRIPT ===================== -->
+<script>
+// ========== MOBILE MENU ==========
+function toggleMenu() {
+    const menu = document.getElementById("mobileMenu");
+    menu.classList.toggle("hidden");
+}
+
+// ========== LIVE SEARCH FILTER ==========
+const searchInput = document.getElementById("searchInput");
+const products = document.querySelectorAll(".product");
+
+searchInput.addEventListener("keyup", function () {
+    const value = this.value.toLowerCase();
+
+    products.forEach(card => {
+        const text = card.innerText.toLowerCase();
+
+        card.style.display = text.includes(value) ? "block" : "none";
+    });
+});
+
+// ========== SCROLL TO TOP BUTTON ==========
+const scrollBtn = document.createElement("button");
+scrollBtn.innerHTML = "↑";
+scrollBtn.className =
+    "fixed bottom-6 right-6 bg-red-600 text-white w-12 h-12 rounded-full shadow-lg text-2xl hidden";
+document.body.appendChild(scrollBtn);
+
+window.addEventListener("scroll", () => {
+    scrollBtn.classList.toggle("hidden", window.scrollY < 500);
+});
+
+scrollBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
+</script>
+
+</body>
+</html>

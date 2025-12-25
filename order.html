@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sport Store</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+</head>
+
+<body class="bg-slate-100">
+
+<!-- ================= HEADER ================= -->
+<header class="max-w-[1200px] mx-auto flex justify-between items-center p-4">
+
+    <h1 class="text-3xl font-extrabold text-red-600">SPORT-STORE</h1>
+
+    <div class="relative cursor-pointer" onclick="toggleCart()">
+        <i class="fa-solid fa-cart-shopping text-2xl"></i>
+        <span id="cartCount"
+              class="absolute -top-2 -right-2 bg-red-600 text-white text-xs px-2 rounded-full">
+            0
+        </span>
+    </div>
+</header>
+
+<!-- ================= PRODUCTS ================= -->
+<section class="max-w-[1200px] mx-auto grid md:grid-cols-3 gap-6 p-4">
+
+    <!-- PRODUCT -->
+    <div class="product bg-white rounded-xl shadow p-4">
+        <img src="/image/product-10.jpg" class="h-60 w-full object-cover rounded-lg">
+
+        <h2 class="mt-2 font-semibold text-lg">Nike Air Max</h2>
+        <p class="text-yellow-500">★★★★☆</p>
+        <p class="text-red-600 font-bold">$89.99</p>
+
+        <button onclick="addToCart('Nike Air Max', 89.99)"
+                class="w-full mt-3 bg-red-600 text-white py-2 rounded-xl hover:bg-red-700">
+            Add to Cart
+        </button>
+    </div>
+
+    <!-- PRODUCT -->
+    <div class="product bg-white rounded-xl shadow p-4">
+        <img src="/image/product-11.jpg" class="h-60 w-full object-cover rounded-lg">
+
+        <h2 class="mt-2 font-semibold text-lg">Nike Revolution</h2>
+        <p class="text-yellow-500">★★★★★</p>
+        <p class="text-red-600 font-bold">$75.50</p>
+
+        <button onclick="addToCart('Nike Revolution', 75.50)"
+                class="w-full mt-3 bg-red-600 text-white py-2 rounded-xl hover:bg-red-700">
+            Add to Cart
+        </button>
+    </div>
+
+    <!-- PRODUCT -->
+    <div class="product bg-white rounded-xl shadow p-4">
+        <img src="/image/product-2.jpg" class="h-60 w-full object-cover rounded-lg">
+
+        <h2 class="mt-2 font-semibold text-lg">Nike Runner</h2>
+        <p class="text-yellow-500">★★★★☆</p>
+        <p class="text-red-600 font-bold">$99.00</p>
+
+        <button onclick="addToCart('Nike Runner', 99.00)"
+                class="w-full mt-3 bg-red-600 text-white py-2 rounded-xl hover:bg-red-700">
+            Add to Cart
+        </button>
+    </div>
+
+</section>
+
+<!-- ================= CART SIDEBAR ================= -->
+<div id="cart"
+     class="fixed top-0 right-0 w-[350px] h-full bg-white shadow-xl p-4 hidden z-50">
+
+    <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold">My Cart</h2>
+        <button onclick="toggleCart()" class="text-2xl">&times;</button>
+    </div>
+
+    <div id="cartItems" class="space-y-4"></div>
+
+    <div class="border-t mt-4 pt-4">
+        <p class="font-semibold text-lg">
+            Total: $<span id="totalPrice">0.00</span>
+        </p>
+
+        <button class="w-full mt-3 bg-red-600 text-white py-2 rounded-xl">
+            Checkout
+        </button>
+    </div>
+</div>
+
+<!-- ================= JAVASCRIPT ================= -->
+<script>
+let cart = [];
+
+function toggleCart() {
+    document.getElementById("cart").classList.toggle("hidden");
+}
+
+// ADD PRODUCT
+function addToCart(name, price) {
+    const item = cart.find(p => p.name === name);
+
+    if (item) {
+        item.qty++;
+    } else {
+        cart.push({ name, price, qty: 1 });
+    }
+    updateCart();
+}
+
+// INCREASE
+function increaseQty(index) {
+    cart[index].qty++;
+    updateCart();
+}
+
+// DECREASE
+function decreaseQty(index) {
+    cart[index].qty--;
+    if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+    }
+    updateCart();
+}
+
+// UPDATE CART
+function updateCart() {
+    const cartItems = document.getElementById("cartItems");
+    const cartCount = document.getElementById("cartCount");
+    const totalPrice = document.getElementById("totalPrice");
+
+    cartItems.innerHTML = "";
+    let total = 0;
+    let count = 0;
+
+    cart.forEach((item, index) => {
+        total += item.price * item.qty;
+        count += item.qty;
+
+        cartItems.innerHTML += `
+            <div class="flex justify-between items-center border-b pb-3">
+                <div>
+                    <p class="font-semibold">${item.name}</p>
+                    <p class="text-sm text-gray-500">$${item.price}</p>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="decreaseQty(${index})"
+                            class="px-2 bg-gray-200 rounded">−</button>
+
+                    <span>${item.qty}</span>
+
+                    <button onclick="increaseQty(${index})"
+                            class="px-2 bg-gray-200 rounded">+</button>
+                </div>
+            </div>
+        `;
+    });
+
+    cartCount.textContent = count;
+    totalPrice.textContent = total.toFixed(2);
+}
+</script>
+
+</body>
+</html>

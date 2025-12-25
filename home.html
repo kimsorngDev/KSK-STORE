@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KSK-STORE | Home</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"/>
+<style>
+    /* Smooth hover animation for product cards */
+    .product:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    /* Gradient text animation */
+    .gradient-text {
+        background: linear-gradient(90deg, #FF4D4D, #FF9A3C);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    /* Smooth mobile menu slide */
+    #mobileMenu {
+        transition: all 0.3s ease-in-out;
+    }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-900 flex justify-center p-4">
+
+<div class="w-full max-w-[1200px]">
+
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-4 p-4">
+        <div class="text-3xl font-extrabold gradient-text">KSK-STORE</div>
+
+        <!-- Search -->
+        <div class="flex items-center bg-white px-4 py-2 rounded-xl shadow-md focus-within:ring-2 ring-red-500 w-full md:w-[300px]">
+            <i class="fa fa-search text-gray-400 mr-2"></i>
+            <input id="searchInput" type="text" placeholder="Search products..." class="outline-none w-full text-sm">
+        </div>
+
+        <!-- Desktop Menu -->
+        <nav class="hidden lg:flex gap-6 font-medium">
+            <a href="home.html" class="text-red-600 hover:underline">Home</a>
+            <a href="product.html" class="hover:text-red-600 hover:underline">Products</a>
+            <a href="about.html" class="hover:text-red-600 hover:underline">About</a>
+            <a href="contact.html" class="hover:text-red-600 hover:underline">Contact</a>
+        </nav>
+
+        <div class="flex text-3xl cursor-pointer text-gray-600 lg:hidden" onclick="toggleMenu()">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden flex flex-col mb-7 p-4 bg-white items-center gap-6 text-lg rounded-md lg:hidden">
+        <a href="home.html" class="hover:text-red-600 transition">Home</a>
+        <a href="product.html" class="hover:text-red-600 transition">Product</a>
+        <a href="about.html" class="hover:text-red-600 transition">About</a>
+        <a href="contact.html" class="hover:text-red-600 transition">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="grid lg:grid-cols-2 gap-8 mb-12 items-center">
+        <div class="space-y-6 px-4">
+            <h1 class="font-bold text-5xl mb-4 gradient-text animate-bounce">Give Your Workout A New Style</h1>
+            <p class="text-gray-600 text-lg">
+                Success is not always about greatness. It is about consistency. Consistent hard work leads to success. Greatness will come.
+            </p>
+            <a href="product.html" class="inline-block bg-gradient-to-r from-red-600 to-orange-500 text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:scale-105 transition transform">Shop Now</a>
+        </div>
+        <div class="relative">
+            <img src="./image/img-01.png" alt="Workout" class="rounded-xl  hover:scale-105 transition transform">
+            <span class="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-bold">New</span>
+        </div>
+    </section>
+
+    <!-- Product Sections -->
+    <section>
+        <h2 class="font-bold text-3xl mb-7 text-gray-600 text-center">Featured Products</h2>
+        <div class="grid lg:grid-cols-3 md:grid-cols-2 gap-6">
+            <div class="product bg-white  rounded-md p-4 hover:scale-105 transition transform">
+               
+                <a href="page3.html"> <img src="./image/STUDIO WATER BOTTLE - BLACK.jpg" class="rounded-md mb-4"></a>
+                <h3 class="font-semibold text-gray-700 text-3xl">White Bottle</h3>
+                <p class="text-gray-500 text-sm">Stay hydrated in style</p>
+            </div>
+            <div class="product bg-white  rounded-md p-4 hover:scale-105 transition transform">
+                <a href="page2.html">  <img src="./image/Comfortable Quick-Dry Sports Compression T-Shirt - Super Elastic, Breathable, Sweat-Wicking, Boyfriend Style Men's Crew Neck Top - Suitable For Fitness, Training And Outdoor Activities In Spring, Summer And Autumn.jpg" class="rounded-md mb-4">
+                <h3 class="font-semibold text-gray-700 text-3xl">Orange Bottle</h3>
+                <p class="text-gray-500 text-sm">Comfortable & durable</p></a>
+              
+            </div>
+            <div class="product bg-white  rounded-md p-4 hover:scale-105 transition transform">
+                <a href="page1.html"> <img src="./image/product-10.jpg" class="rounded-md mb-4"></a>
+               
+                <h3 class="font-semibold text-gray-700 text-3xl">Pink Bottle</h3>
+                <p class="text-gray-500 text-sm">Stylish & comfortable</p>
+            </div>
+        </div>
+    </section>
+
+
+   <section class="mt-16">
+
+    <!-- ================= VIDEO SECTION ================= -->
+    <div class="max-w-5xl mx-auto mb-14">
+        <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+            <video 
+                src="./image/ebe5c0b4ebf8ddbc793c5e34eee3bdb1.mp4"
+                controls
+                class="w-full h-[420px] object-cover bg-black">
+            </video>
+
+            <!-- Optional Overlay -->
+            <div class="absolute bottom-4 left-4 bg-black/50 text-white px-4 py-2 rounded-xl">
+                Product Showcase
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TITLE ================= -->
+    <h2 class="font-bold text-4xl text-gray-700 text-center mb-10">
+        Sport T-Shirt Collection
+    </h2>
+
+    <!-- ================= PRODUCTS ================= -->
+    <div class="grid lg:grid-cols-3 md:grid-cols-2 gap-8">
+
+        <!-- Card -->
+        <div class="product bg-white rounded-2xl p-5 shadow hover:shadow-xl hover:-translate-y-2 transition">
+            <a href="page2.html">
+                <img src="./image/CLOTHING DESIGN (@leopold_std) • Instagram photos and videos.jpg" 
+                     class="rounded-xl mb-4 h-56 w-full object-cover">
+            </a>
+            <h3 class="font-semibold text-gray-800 text-2xl">Leopold</h3>
+            <p class="text-gray-500 mt-1">Lightweight and responsive</p>
+        </div>
+
+        <!-- Card -->
+        <div class="product bg-white rounded-2xl p-5 shadow hover:shadow-xl hover:-translate-y-2 transition">
+            <a href="page2.html">
+                <img src="./image/download (16).jpg" 
+                     class="rounded-xl mb-4 h-56 w-full object-cover">
+            </a>
+            <h3 class="font-semibold text-gray-800 text-2xl">Striped football jersey</h3>
+            <p class="text-gray-500 mt-1">Comfortable & durable</p>
+        </div>
+
+        <!-- Card -->
+        <div class="product bg-white rounded-2xl p-5 shadow hover:shadow-xl hover:-translate-y-2 transition">
+            <a href="page2.html">
+                <img src="./image/download (15).jpg" 
+                     class="rounded-xl mb-4 h-56 w-full object-cover">
+            </a>
+            <h3 class="font-semibold text-gray-800 text-2xl">Shirt</h3>
+            <p class="text-gray-500 mt-1">Stylish & breathable</p>
+        </div>
+
+    </div>
+
+</section>
+
+     <section class="mt-16">
+
+    <!-- ================= VIDEO SECTION ================= -->
+    <div class="max-w-5xl mx-auto mb-14">
+        <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+            <video 
+                src="./image/8b0024a6e2c723261ca1515297d93e66.mp4"
+                controls
+                class="w-full h-[420px] object-cover bg-black">
+            </video>
+
+            <!-- Optional Overlay -->
+            <div class="absolute bottom-4 left-4 bg-black/50 text-white px-4 py-2 rounded-xl">
+                Product Showcase
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TITLE ================= -->
+    <h2 class="font-bold text-4xl text-gray-700 text-center mb-10">
+        Bottle Collection
+    </h2>
+
+    <!-- ================= PRODUCTS ================= -->
+    <div class="grid lg:grid-cols-3 md:grid-cols-2 gap-8">
+
+        <!-- Card -->
+        <div class="product bg-white rounded-2xl p-5 shadow hover:shadow-xl hover:-translate-y-2 transition">
+            <a href="page3.html">
+                <img src="./image/Our Koko drink bottles come in so many different colour ways and fit into your car holder perfectly! 🧡 (1).jpg" 
+                     class="rounded-xl mb-4 h-96 w-full object-cover">
+            </a>
+            <h3 class="font-semibold text-gray-800 text-2xl">White Bottle</h3>
+            <p class="text-gray-500 mt-1">Lightweight and responsive</p>
+        </div>
+
+        <!-- Card -->
+        <div class="product bg-white rounded-2xl p-5 shadow hover:shadow-xl hover:-translate-y-2 transition">
+            <a href="page3.html">
+                <img src="./image/Our Koko drink bottles come in so many different colour ways and fit into your car holder perfectly! 🧡 (2).jpg" 
+                     class="rounded-xl mb-4 h-96 w-full object-cover">
+            </a>
+            <h3 class="font-semibold text-gray-800 text-2xl">Orange Bottle</h3>
+            <p class="text-gray-500 mt-1">Comfortable & durable</p>
+        </div>
+
+        <!-- Card -->
+        <div class="product bg-white rounded-2xl p-5 shadow hover:shadow-xl hover:-translate-y-2 transition">
+            <a href="page3.html">
+                <img src="./image/Our Koko drink bottles come in so many different colour ways and fit into your car holder perfectly! 🧡.jpg" 
+                     class="rounded-xl mb-4 h-96 w-full object-cover">
+            </a>
+            <h3 class="font-semibold text-gray-800 text-2xl">Pink Bottle</h3>
+            <p class="text-gray-500 mt-1">Stylish & breathable</p>
+        </div>
+
+    </div>
+
+</section>
+  
+
+    <section class="mt-16">
+
+    <!-- ================= VIDEO SECTION ================= -->
+    <div class="max-w-5xl mx-auto mb-14">
+        <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+            <video 
+                src="./image/92251ebefaa049a8b425986aacbb04f7.mp4"
+                controls
+                class="w-full h-[420px] object-cover bg-black">
+            </video>
+
+            <!-- Optional Overlay -->
+            <div class="absolute bottom-4 left-4 bg-black/50 text-white px-4 py-2 rounded-xl">
+                Product Showcase
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TITLE ================= -->
+    <h2 class="font-bold text-4xl text-gray-700 text-center mb-10">
+        Shoes Collection
+    </h2>
+
+    <!-- ================= PRODUCTS ================= -->
+    <div class="grid lg:grid-cols-3 md:grid-cols-2 gap-8">
+
+        <!-- Card -->
+        <div class="product bg-white rounded-2xl p-5 shadow hover:shadow-xl hover:-translate-y-2 transition">
+            <a href="page1.html">
+                <img src="./image/download (25).jpg" 
+                     class="rounded-xl mb-4 h-56 w-full object-cover">
+            </a>
+            <h3 class="font-semibold text-gray-800 text-2xl">Nike Zoom</h3>
+            <p class="text-gray-500 mt-1">Lightweight and responsive</p>
+        </div>
+
+        <!-- Card -->
+        <div class="product bg-white rounded-2xl p-5 shadow hover:shadow-xl hover:-translate-y-2 transition">
+            <a href="page1.html">
+                <img src="./image/download (30).jpg" 
+                     class="rounded-xl mb-4 h-56 w-full object-cover">
+            </a>
+            <h3 class="font-semibold text-gray-800 text-2xl">Nike Zoom</h3>
+            <p class="text-gray-500 mt-1">Comfortable & durable</p>
+        </div>
+
+        <!-- Card -->
+        <div class="product bg-white rounded-2xl p-5 shadow hover:shadow-xl hover:-translate-y-2 transition">
+            <a href="page1.html">
+                <img src="./image/download (31).jpg" 
+                     class="rounded-xl mb-4 h-56 w-full object-cover">
+            </a>
+            <h3 class="font-semibold text-gray-800 text-2xl">Nike Zoom</h3>
+            <p class="text-gray-500 mt-1">Stylish & breathable</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- Shoes Section -->
+    <!-- <section class="mt-12">
+        <h2 class="text-3xl font-bold text-gray-600 mb-6 flex justify-center">Shoes</h2>
+        <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-6">
+            <div class="product bg-white p-4 rounded-xl shadow-md hover:scale-105 transition transform">
+                <img class="rounded-xl h-64" src="/image/download (9).jpg">
+                <h3 class="font-semibold text-gray-700 mt-2">Nike Shoe</h3>
+                <p class="text-gray-500 text-sm">Comfortable & stylish</p>
+            </div>
+            <div class="product bg-white p-4 rounded-xl shadow-md hover:scale-105 transition transform">
+                <img class="rounded-xl h-64" src="/image/download (11).jpg">
+                <h3 class="font-semibold text-gray-700 mt-2">Nike Shoe</h3>
+                <p class="text-gray-500 text-sm">Comfortable & stylish</p>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Footer -->
+   <footer class="text-center py-6 text-gray-500">
+    © 2025 SPORT-STORE. All rights reserved.
+</footer>
+
+</div>
+
+<script>
+function toggleMenu() {
+    const menu = document.getElementById("mobileMenu");
+    menu.classList.toggle("hidden");
+}
+
+const searchInput = document.getElementById("searchInput");
+const products = document.querySelectorAll(".product");
+
+searchInput.addEventListener("keyup", function () {
+    const value = this.value.toLowerCase();
+    products.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        card.style.display = text.includes(value) ? "block" : "none";
+    });
+});
+
+// Scroll to top button
+const scrollBtn = document.createElement("button");
+scrollBtn.innerHTML = "↑";
+scrollBtn.className = "fixed bottom-6 right-6 bg-red-600 text-white w-12 h-12 rounded-full shadow-lg text-2xl hidden";
+document.body.appendChild(scrollBtn);
+
+window.addEventListener("scroll", () => {
+    scrollBtn.classList.toggle("hidden", window.scrollY < 500);
+});
+
+scrollBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
+</script>
+
+</body>
+</html>

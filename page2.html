@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sport Store | Products</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+</head>
+
+<body class="bg-slate-100 text-gray-800">
+
+<!-- ================= CONTAINER ================= -->
+<div class="max-w-[1200px] mx-auto px-4">
+
+<!-- ================= HEADER ================= -->
+<header class="flex items-center justify-between py-6 gap-4 flex-wrap">
+
+    <!-- Logo -->
+    <div class="text-3xl font-extrabold bg-gradient-to-r from-red-600 to-orange-500 bg-clip-text text-transparent">
+        KSK-STORE
+    </div>
+
+    <!-- Search -->
+    <div class="flex items-center bg-white px-4 py-2 rounded-xl shadow-md focus-within:ring-2 ring-red-500 w-full md:w-[300px]">
+        <i class="fa fa-search text-gray-400 mr-2"></i>
+        <input id="searchInput" type="text" placeholder="Search products..."
+               class="outline-none w-full text-sm">
+    </div>
+
+    <!-- Desktop Menu -->
+    <nav class="hidden lg:flex gap-6 font-medium">
+        <a href="home.html" class="hover:text-red-600">Home</a>
+        <a href="product.html" class="text-red-600">Products</a>
+        <a href="about.html" class="hover:text-red-600">About</a>
+        <a href="contact.html" class="hover:text-red-600">Contact</a>
+        
+    </nav>
+
+     <div class="flex flex-row text-3xl cursor-pointer text-gray-600 lg:hidden"
+         onclick="toggleMenu()">
+        <i class="fa-solid fa-bars"></i>
+    </div>
+
+    <!-- Mobile Menu Button -->
+     
+    
+
+
+    <div class="relative cursor-pointer" onclick="toggleCart()">
+    <i class="fa-solid fa-cart-shopping text-xl"></i>
+    <span id="cartCount"
+          class="absolute -top-2 -right-2 bg-red-600 text-white text-xs px-2 rounded-full">
+        0
+    </span>
+</div>
+
+</header>
+
+<!-- Mobile Menu -->
+<div id="mobileMenu"
+         class="hidden  flex flex-col  p-4 bg-white shadow-md items-center gap-6 text-lg rounded-md lg:hidden">
+        <a href="home.html" class="hover:text-red-600 transition">Home</a>
+        <a href="product.html" class="hover:text-red-600 transition">Product</a>
+        <a href="about.html" class="hover:text-red-600 transition">About</a>
+        <a href="contact.html" class="hover:text-red-600 transition">Contact</a>
+ </div>
+
+
+
+<!-- ================= TITLE ================= -->
+<h1 class="text-4xl font-bold text-center mb-10 text-gray-600">
+    All Products
+</h1>
+
+<!-- ================= PRODUCTS GRID ================= -->
+<div class="grid lg:grid-cols-4 md:grid-cols-2 gap-6">
+
+<!-- ===== PRODUCT CARD ===== -->
+<div class="product relative bg-white rounded-2xl shadow-md hover:shadow-2xl transition overflow-hidden group">
+    <span class="absolute top-3 left-3 bg-red-600 text-white text-xs px-3 py-1 rounded-full">SALE</span>
+
+    <div class="overflow-hidden">
+        <img src="/image/[FATEENG] Vintage sports jersey loose short-sleeved T-shirt FG0009.jpg" class="h-64 w-full object-cover group-hover:scale-110 transition duration-500">
+    </div>
+
+    <div class="p-4 space-y-2">
+        <h2 class="font-semibold text-lg">Vintage Sports Jersey</h2>
+       <div class="flex gap-1 text-red-500 hover:text-yellow-500 transition">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+        </div>
+        <div class="flex gap-2 items-center">
+            <span class="text-red-600 text-xl font-bold">$89.99</span>
+            <span class="line-through text-gray-400 text-sm">$129.99</span>
+        </div>
+
+        <button onclick="addToCart('Vintage Sports Jersey', 89.99)"
+        class="w-full mt-2 bg-red-600 text-white py-2 rounded-xl hover:bg-red-700 transition">
+            Add to Cart
+        </button>
+
+    </div>
+</div>
+
+
+<!-- ===== PRODUCT CARD ===== -->
+<div class="product relative bg-white rounded-2xl shadow-md hover:shadow-2xl transition overflow-hidden group">
+    <span class="absolute top-3 left-3 bg-green-600 text-white text-xs px-3 py-1 rounded-full">NEW</span>
+
+    <div class="overflow-hidden">
+        <img src="/image/2024 Summer Men New Quick-Drying Sport Running Mesh Elastic Breathable Ice Silk GYM Short Sleeve T-Shirt Top.jpg" class="h-64 w-full object-cover group-hover:scale-110 transition duration-500">
+    </div>
+
+    <div class="p-4 space-y-2">
+        <h2 class="font-semibold text-lg">Sport Running T-Shirt</h2>
+       <div class="flex gap-1 text-red-500 hover:text-yellow-500 transition">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+        </div>
+        <span class="text-red-600 text-xl font-bold">$75.50</span>
+        <span class="line-through text-gray-400 text-sm">$199.99</span>
+
+        <button onclick="addToCart('Sport Running T-Shirt', 75.50)"
+        class="w-full mt-2 bg-red-600 text-white py-2 rounded-xl hover:bg-red-700 transition">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<!-- ===== PRODUCT CARD ===== -->
+<div class="product bg-white rounded-2xl shadow-md hover:shadow-2xl transition overflow-hidden group">
+    <div class="overflow-hidden">
+        <img src="/image/download (15).jpg" class="h-64 w-full object-cover group-hover:scale-110 transition duration-500">
+    </div>
+
+    <div class="p-4 space-y-2">
+        <h2 class="font-semibold text-lg">Shirt</h2>
+       <div class="flex gap-1 text-red-500 hover:text-yellow-500 transition">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+        </div>
+
+        <span class="text-red-600 text-xl font-bold">$99.00</span>
+        <span class="line-through text-gray-400 text-sm">$199.99</span>
+
+        <button onclick="addToCart('Shirt1', 99.00)"
+        class="w-full mt-2 bg-red-600 text-white py-2 rounded-xl hover:bg-red-700 transition">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<!-- ===== PRODUCT CARD ===== -->
+<div class="product bg-white rounded-2xl shadow-md hover:shadow-2xl transition overflow-hidden group">
+    <div class="overflow-hidden">
+        <img src="/image/Comfortable Quick-Dry Sports Compression T-Shirt - Super Elastic, Breathable, Sweat-Wicking, Boyfriend Style Men's Crew Neck Top - Suitable For Fitness, Training And Outdoor Activities In Spring, Summer And Autumn.jpg" class="h-64 w-full object-cover group-hover:scale-110 transition duration-500">
+    </div>
+
+    <div class="p-4 space-y-2">
+        <h2 class="font-semibold text-lg">Compression T-Shirt</h2>
+       <div class="flex gap-1 text-red-500 hover:text-yellow-500 transition">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+        </div>
+
+        <span class="text-red-600 text-xl font-bold">$65.99</span>
+        <span class="line-through text-gray-400 text-sm">$199.99</span>
+
+        <button onclick="addToCart('Compression T-Shirt', 65.99)"
+        class="w-full mt-2 bg-red-600 text-white py-2 rounded-xl hover:bg-red-700 transition">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+</div>
+
+<br><br>
+
+
+<div class="grid lg:grid-cols-4 md:grid-cols-2 gap-6">
+
+<!-- ===== PRODUCT CARD ===== -->
+<div class="product relative bg-white rounded-2xl shadow-md hover:shadow-2xl transition overflow-hidden group">
+    <span class="absolute top-3 left-3 bg-red-600 text-white text-xs px-3 py-1 rounded-full">SALE</span>
+
+    <div class="overflow-hidden">
+        <img src="/image/CLOTHING DESIGN (@leopold_std) • Instagram photos and videos.jpg" class="h-64 w-full object-cover group-hover:scale-110 transition duration-500">
+    </div>
+
+    <div class="p-4 space-y-2">
+        <h2 class="font-semibold text-lg">Leopold</h2>
+       <div class="flex gap-1 text-red-500 hover:text-yellow-500 transition">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+        </div>
+        <div class="flex gap-2 items-center">
+            <span class="text-red-600 text-xl font-bold">$99.99</span>
+            <span class="line-through text-gray-400 text-sm">$199.99</span>
+        </div>
+
+        <button onclick="addToCart('Leopold', 99.99)"
+        class="w-full mt-2 bg-red-600 text-white py-2 rounded-xl hover:bg-red-700 transition">
+            Add to Cart
+        </button>
+
+    </div>
+</div>
+
+
+<!-- ===== PRODUCT CARD ===== -->
+<div class="product relative bg-white rounded-2xl shadow-md hover:shadow-2xl transition overflow-hidden group">
+    <span class="absolute top-3 left-3 bg-green-600 text-white text-xs px-3 py-1 rounded-full">NEW</span>
+
+    <div class="overflow-hidden">
+        <img src="/image/download (8).jpg" class="h-64 w-full object-cover group-hover:scale-110 transition duration-500">
+    </div>
+
+    <div class="p-4 space-y-2">
+        <h2 class="font-semibold text-lg">Barcelona T-shirt</h2>
+       <div class="flex gap-1 text-red-500 hover:text-yellow-500 transition">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+        </div>
+        <span class="text-red-600 text-xl font-bold">$75.50</span>
+        <span class="line-through text-gray-400 text-sm">$100.99</span>
+
+        <button onclick="addToCart('Barcelona T-shirt', 75.50)"
+        class="w-full mt-2 bg-red-600 text-white py-2 rounded-xl hover:bg-red-700 transition">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<!-- ===== PRODUCT CARD ===== -->
+<div class="product bg-white rounded-2xl shadow-md hover:shadow-2xl transition overflow-hidden group">
+    <div class="overflow-hidden">
+        <img src="/image/download (12).jpg" class="h-64 w-full object-cover group-hover:scale-110 transition duration-500">
+    </div>
+
+    <div class="p-4 space-y-2">
+        <h2 class="font-semibold text-lg">Vintage Sports Jersey</h2>
+       <div class="flex gap-1 text-red-500 hover:text-yellow-500 transition">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+        </div>
+
+        <span class="text-red-600 text-xl font-bold">$89.00</span>
+        <span class="line-through text-gray-400 text-sm">$125.99</span>
+
+        <button onclick="addToCart('Vintage Sports Jersey2', 89.00)"
+        class="w-full mt-2 bg-red-600 text-white py-2 rounded-xl hover:bg-red-700 transition">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<!-- ===== PRODUCT CARD ===== -->
+<div class="product bg-white rounded-2xl shadow-md hover:shadow-2xl transition overflow-hidden group">
+    <div class="overflow-hidden">
+        <img src="/image/download (13).jpg" class="h-64 w-full object-cover group-hover:scale-110 transition duration-500">
+    </div>
+
+    <div class="p-4 space-y-2">
+        <h2 class="font-semibold text-lg">Choize</h2>
+       <div class="flex gap-1 text-red-500 hover:text-yellow-500 transition">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+        </div>
+
+        <span class="text-red-600 text-xl font-bold">$159.99</span>
+        <span class="line-through text-gray-400 text-sm">$199.99</span>
+
+        <button onclick="addToCart('Choize', 159.99)"
+        class="w-full mt-2 bg-red-600 text-white py-2 rounded-xl hover:bg-red-700 transition">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+</div>
+
+<br><br>
+
+
+<div class="grid lg:grid-cols-4 md:grid-cols-2 gap-6">
+
+<!-- ===== PRODUCT CARD ===== -->
+<div class="product relative bg-white rounded-2xl shadow-md hover:shadow-2xl transition overflow-hidden group">
+    <span class="absolute top-3 left-3 bg-red-600 text-white text-xs px-3 py-1 rounded-full">SALE</span>
+
+    <div class="overflow-hidden">
+        <img src="/image/download (16).jpg" class="h-64 w-full object-cover group-hover:scale-110 transition duration-500">
+    </div>
+
+    <div class="p-4 space-y-2">
+        <h2 class="font-semibold text-lg">Striped Football Jersey-Home Kit</h2>
+       <div class="flex gap-1 text-red-500 hover:text-yellow-500 transition">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+        </div>
+        <div class="flex gap-2 items-center">
+            <span class="text-red-600 text-xl font-bold">$110.99</span>
+            <span class="line-through text-gray-400 text-sm">$129.99</span>
+        </div>
+
+        <button onclick="addToCart('Striped Football Jersey-Home Kit', 110.99)"
+        class="w-full mt-2 bg-red-600 text-white py-2 rounded-xl hover:bg-red-700 transition">
+            Add to Cart
+        </button>
+
+    </div>
+</div>
+
+
+<!-- ===== PRODUCT CARD ===== -->
+<div class="product relative bg-white rounded-2xl shadow-md hover:shadow-2xl transition overflow-hidden group">
+    <span class="absolute top-3 left-3 bg-green-600 text-white text-xs px-3 py-1 rounded-full">NEW</span>
+
+    <div class="overflow-hidden">
+        <img src="/image/download (15).jpg" class="h-64 w-full object-cover group-hover:scale-110 transition duration-500">
+    </div>
+
+    <div class="p-4 space-y-2">
+        <h2 class="font-semibold text-lg">Classic Soccer Jersey-Lifht Blue</h2>
+       <div class="flex gap-1 text-red-500 hover:text-yellow-500 transition">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+        </div>
+        <span class="text-red-600 text-xl font-bold">$89.50</span>
+
+        <button onclick="addToCart('Classic Soccer Jersey-Lifht Blue', 89.99)"
+        class="w-full mt-2 bg-red-600 text-white py-2 rounded-xl hover:bg-red-700 transition">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<!-- ===== PRODUCT CARD ===== -->
+<div class="product bg-white rounded-2xl shadow-md hover:shadow-2xl transition overflow-hidden group">
+    <div class="overflow-hidden">
+        <img src="/image/download (13).jpg" class="h-64 w-full object-cover group-hover:scale-110 transition duration-500">
+    </div>
+
+    <div class="p-4 space-y-2">
+        <h2 class="font-semibold text-lg">Black Training Football Shirt</h2>
+        <br>
+       <div class="flex gap-1 text-red-500 hover:text-yellow-500 transition">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+        </div>
+
+        <span class="text-red-600 text-xl font-bold">$78.00</span>
+
+        <button onclick="addToCart('Black Training Football Shirt', 78.00)"
+        class="w-full mt-2 bg-red-600 text-white py-2 rounded-xl hover:bg-red-700 transition">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<!-- ===== PRODUCT CARD ===== -->
+<div class="product bg-white rounded-2xl shadow-md hover:shadow-2xl transition overflow-hidden group">
+    <div class="overflow-hidden">
+        <img src="/image/download (16).jpg" class="h-64 w-full object-cover group-hover:scale-110 transition duration-500">
+    </div>
+
+    <div class="p-4 space-y-2">
+        <h2 class="font-semibold text-lg">Striped Football Jersey-Home Kit</h2>
+       <div class="flex gap-1 text-red-500 hover:text-yellow-500 transition">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+        </div>
+
+        <span class="text-red-600 text-xl font-bold">$71.99</span>
+
+        <button onclick="addToCart('Striped Football Jersey-Home Kit', 71.99)"
+        class="w-full mt-2 bg-red-600 text-white py-2 rounded-xl hover:bg-red-700 transition">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+</div>
+
+<br><br>
+
+
+<div class="grid lg:grid-cols-4 md:grid-cols-2 gap-6">
+
+<!-- ===== PRODUCT CARD ===== -->
+<div class="product relative bg-white rounded-2xl shadow-md hover:shadow-2xl transition overflow-hidden group">
+    <span class="absolute top-3 left-3 bg-red-600 text-white text-xs px-3 py-1 rounded-full">SALE</span>
+
+    <div class="overflow-hidden">
+        <img src="/image/Men's Jersey Slogan & Pentagram Print Short Sleeve Sports Jersey T-Shirt.jpg" class="h-64 w-full object-cover group-hover:scale-110 transition duration-500">
+    </div>
+
+    <div class="p-4 space-y-2">
+        <h2 class="font-semibold text-lg">White T-Shirt</h2>
+       <div class="flex gap-1 text-red-500 hover:text-yellow-500 transition">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+        </div>
+        <div class="flex gap-2 items-center">
+            <span class="text-red-600 text-xl font-bold">$91.99</span>
+            <span class="line-through text-gray-400 text-sm">$129.99</span>
+        </div>
+
+        <button onclick="addToCart('White T-Shirt', 91.99)"
+        class="w-full mt-2 bg-red-600 text-white py-2 rounded-xl hover:bg-red-700 transition">
+            Add to Cart
+        </button>
+
+    </div>
+</div>
+
+
+<!-- ===== PRODUCT CARD ===== -->
+<div class="product relative bg-white rounded-2xl shadow-md hover:shadow-2xl transition overflow-hidden group">
+    <span class="absolute top-3 left-3 bg-green-600 text-white text-xs px-3 py-1 rounded-full">NEW</span>
+
+    <div class="overflow-hidden">
+        <img src="/image/Men's Soccer Sports Short Sleeve T-Shirt, Summer, School.jpg" class="h-64 w-full object-cover group-hover:scale-110 transition duration-500">
+    </div>
+
+    <div class="p-4 space-y-2">
+        <h2 class="font-semibold text-lg"> T-Shirt</h2>
+       <div class="flex gap-1 text-red-500 hover:text-yellow-500 transition">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+        </div>
+        <span class="text-red-600 text-xl font-bold">$88.50</span>
+
+        <button onclick="addToCart('T-Shirt', 88.50)"
+        class="w-full mt-2 bg-red-600 text-white py-2 rounded-xl hover:bg-red-700 transition">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<!-- ===== PRODUCT CARD ===== -->
+<div class="product bg-white rounded-2xl shadow-md hover:shadow-2xl transition overflow-hidden group">
+    <div class="overflow-hidden">
+        <img src="/image/Men's Football Number Print Crew Neck Short Sleeve Sports Racing T-Shirt.jpg" class="h-64 w-full object-cover group-hover:scale-110 transition duration-500">
+    </div>
+
+    <div class="p-4 space-y-2">
+        <h2 class="font-semibold text-lg">Red T-Shirt</h2>
+       <div class="flex gap-1 text-red-500 hover:text-yellow-500 transition">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+        </div>
+
+        <span class="text-red-600 text-xl font-bold">$111.00</span>
+
+        <button onclick="addToCart('Red T-Shirt', 111.00)"
+        class="w-full mt-2 bg-red-600 text-white py-2 rounded-xl hover:bg-red-700 transition">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<!-- ===== PRODUCT CARD ===== -->
+<div class="product bg-white rounded-2xl shadow-md hover:shadow-2xl transition overflow-hidden group">
+    <div class="overflow-hidden">
+        <img src="/image/t-shirts.jpg" class="h-64 w-full object-cover group-hover:scale-110 transition duration-500">
+    </div>
+
+    <div class="p-4 space-y-2">
+        <h2 class="font-semibold text-lg">Pink T-Shirt</h2>
+       <div class="flex gap-1 text-red-500 hover:text-yellow-500 transition">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+        </div>
+
+        <span class="text-red-600 text-xl font-bold">$168.99</span>
+
+        <button onclick="addToCart('Pink T-Shirt', 168.99)"
+        class="w-full mt-2 bg-red-600 text-white py-2 rounded-xl hover:bg-red-700 transition">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+</div>
+
+<br><br>
+
+<div class="grid lg:grid-cols-4 md:grid-cols-2 gap-6">
+
+<!-- ===== PRODUCT CARD ===== -->
+<div class="product relative bg-white rounded-2xl shadow-md hover:shadow-2xl transition overflow-hidden group">
+    <span class="absolute top-3 left-3 bg-red-600 text-white text-xs px-3 py-1 rounded-full">SALE</span>
+
+    <div class="overflow-hidden">
+        <img src="/image/El polo corto Nike para mujer realza el estilo….jpg" class="h-64 w-full object-cover group-hover:scale-110 transition duration-500">
+    </div>
+
+    <div class="p-4 space-y-2">
+        <h2 class="font-semibold text-lg">Black Nike Shirt</h2>
+       <div class="flex gap-1 text-red-500 hover:text-yellow-500 transition">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+        </div>
+        <div class="flex gap-2 items-center">
+            <span class="text-red-600 text-xl font-bold">$99.99</span>
+            <span class="line-through text-gray-400 text-sm">$129.99</span>
+        </div>
+
+        <button onclick="addToCart('Black Nike Shirt', 99.99)"
+        class="w-full mt-2 bg-red-600 text-white py-2 rounded-xl hover:bg-red-700 transition">
+            Add to Cart
+        </button>
+
+    </div>
+</div>
+
+
+<!-- ===== PRODUCT CARD ===== -->
+<div class="product relative bg-white rounded-2xl shadow-md hover:shadow-2xl transition overflow-hidden group">
+    <span class="absolute top-3 left-3 bg-green-600 text-white text-xs px-3 py-1 rounded-full">NEW</span>
+
+    <div class="overflow-hidden">
+        <img src="/image/download (14).jpg" class="h-64 w-full object-cover group-hover:scale-110 transition duration-500">
+    </div>
+
+    <div class="p-4 space-y-2">
+        <h2 class="font-semibold text-lg">Black Shirt</h2>
+       <div class="flex gap-1 text-red-500 hover:text-yellow-500 transition">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+        </div>
+        <span class="text-red-600 text-xl font-bold">$88.50</span>
+
+        <button onclick="addToCart('Black Shirt', 88.50)"
+        class="w-full mt-2 bg-red-600 text-white py-2 rounded-xl hover:bg-red-700 transition">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<!-- ===== PRODUCT CARD ===== -->
+<div class="product bg-white rounded-2xl shadow-md hover:shadow-2xl transition overflow-hidden group">
+    <div class="overflow-hidden">
+        <img src="/image/Cider Women's Crop top.jpg" class="h-64 w-full object-cover group-hover:scale-110 transition duration-500">
+    </div>
+
+    <div class="p-4 space-y-2">
+        <h2 class="font-semibold text-lg">Blue shirt</h2>
+       <div class="flex gap-1 text-red-500 hover:text-yellow-500 transition">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+        </div>
+
+        <span class="text-red-600 text-xl font-bold">$89.00</span>
+
+        <button onclick="addToCart('Blue shirt', 89.00)"
+        class="w-full mt-2 bg-red-600 text-white py-2 rounded-xl hover:bg-red-700 transition">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<!-- ===== PRODUCT CARD ===== -->
+<div class="product bg-white rounded-2xl shadow-md hover:shadow-2xl transition overflow-hidden group">
+    <div class="overflow-hidden">
+        <img src="/image/Contrast Color Slim Fit Zip Stand Collar Short Length Long Sleeve Jacket.jpg" class="h-64 w-full object-cover group-hover:scale-110 transition duration-500">
+    </div>
+
+    <div class="p-4 space-y-2">
+        <h2 class="font-semibold text-lg">Black Shirt</h2>
+       <div class="flex gap-1 text-red-500 hover:text-yellow-500 transition">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+        </div>
+
+        <span class="text-red-600 text-xl font-bold">$91.99</span>
+
+        <button onclick="addToCart('Black Shirt2', 91.99)"
+        class="w-full mt-2 bg-red-600 text-white py-2 rounded-xl hover:bg-red-700 transition">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+</div>
+
+
+<!-- ================= CART SIDEBAR ================= -->
+<div id="cart"
+     class="fixed top-0 right-0 w-[350px] h-full bg-white shadow-xl p-4 hidden z-50">
+
+    <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold">My Cart</h2>
+        <button onclick="toggleCart()" class="text-2xl">&times;</button>
+    </div>
+
+    <div id="cartItems" class="space-y-4"></div>
+
+    <div class="border-t mt-4 pt-4">
+        <p class="font-semibold text-lg">
+            Total: $<span id="totalPrice">0.00</span>
+        </p>
+
+        <button class="w-full mt-3 bg-red-600 text-white py-2 rounded-xl">
+            Checkout
+        </button>
+    </div>
+</div>
+
+<!-- ================= PAGINATION ================= -->
+<div class="flex justify-center gap-3 my-10">
+    <button class="px-4 py-2 border-2 border-red-600 rounded-lg">
+        <a href="page1.html">1</a>
+    </button>
+    <button class="px-4 py-2 border-2 border-red-600 rounded-lg">
+        <a href="page2.html">2</a>
+    </button>
+    <button class="px-4 py-2 border-2 border-red-600 rounded-lg">
+        <a href="page3.html">3</a>
+    </button>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="text-center py-6 text-gray-500">
+    © 2025 SPORT-STORE. All rights reserved.
+</footer>
+
+</div>
+
+<!-- ================= JAVASCRIPT ================= -->
+<script>
+
+let cart = [];
+
+function toggleCart() {
+    document.getElementById("cart").classList.toggle("hidden");
+}
+
+// ADD PRODUCT
+function addToCart(name, price) {
+    const item = cart.find(p => p.name === name);
+
+    if (item) {
+        item.qty++;
+    } else {
+        cart.push({ name, price, qty: 1 });
+    }
+    updateCart();
+}
+
+// INCREASE
+function increaseQty(index) {
+    cart[index].qty++;
+    updateCart();
+}
+
+// DECREASE
+function decreaseQty(index) {
+    cart[index].qty--;
+    if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+    }
+    updateCart();
+}
+
+// UPDATE CART
+function updateCart() {
+    const cartItems = document.getElementById("cartItems");
+    const cartCount = document.getElementById("cartCount");
+    const totalPrice = document.getElementById("totalPrice");
+
+    cartItems.innerHTML = "";
+    let total = 0;
+    let count = 0;
+
+    cart.forEach((item, index) => {
+        total += item.price * item.qty;
+        count += item.qty;
+
+        cartItems.innerHTML += `
+            <div class="flex justify-between items-center border-b pb-3">
+                <div>
+                    <p class="font-semibold">${item.name}</p>
+                    <p class="text-sm text-gray-500">$${item.price}</p>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="decreaseQty(${index})"
+                            class="px-2 bg-gray-200 rounded">−</button>
+
+                    <span>${item.qty}</span>
+
+                    <button onclick="increaseQty(${index})"
+                            class="px-2 bg-gray-200 rounded">+</button>
+                </div>
+            </div>
+        `;
+    });
+
+    cartCount.textContent = count;
+    totalPrice.textContent = total.toFixed(2);
+}
+
+
+
+function toggleMenu() {
+    document.getElementById("mobileMenu").classList.toggle("hidden");
+}
+
+// SEARCH
+const searchInput = document.getElementById("searchInput");
+const products = document.querySelectorAll(".product");
+
+searchInput.addEventListener("keyup", () => {
+    const value = searchInput.value.toLowerCase();
+    products.forEach(product => {
+        product.style.display =
+            product.innerText.toLowerCase().includes(value) ? "block" : "none";
+    });
+});
+
+// SCROLL TO TOP
+const btn = document.createElement("button");
+btn.innerHTML = "↑";
+btn.className = "fixed bottom-6 right-6 bg-red-600 text-white w-12 h-12 rounded-full hidden text-2xl";
+document.body.appendChild(btn);
+
+window.addEventListener("scroll", () => {
+    btn.classList.toggle("hidden", window.scrollY < 400);
+});
+
+btn.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+</script>
+
+</body>
+</html>
